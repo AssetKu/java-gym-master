@@ -14,10 +14,6 @@ public class Timetable {
                 .add(trainingSession);
     }
 
-    /**
-     * Все тренировки за день, отсортированные по времени.
-     * Сложность получения дня — O(1)
-     */
     public List<TrainingSession> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
         NavigableMap<TimeOfDay, List<TrainingSession>> dayMap = timetable.get(dayOfWeek);
         if (dayMap == null) {
@@ -31,10 +27,6 @@ public class Timetable {
         return result;
     }
 
-    /**
-     * Все тренировки за день и конкретное время
-     * TreeMap.get → O(log n)
-     */
     public List<TrainingSession> getTrainingSessionsForDayAndTime(
             DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
 
@@ -46,9 +38,6 @@ public class Timetable {
         return dayMap.getOrDefault(timeOfDay, Collections.emptyList());
     }
 
-    /**
-     * Количество тренировок по тренерам в неделю
-     */
     public List<CounterOfTrainings> getCountByCoaches() {
         Map<Coach, Integer> counters = new HashMap<>();
 
